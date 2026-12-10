@@ -116,7 +116,7 @@ class DatapuntViewSetWritable(BaseDetailSerializerMixin[_MT_co], ModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = (_DisabledHTMLFilterBackend)
+    filter_backends = [_DisabledHTMLFilterBackend]  # noqa RUF012
 
     detailed_keyword: str = 'detailed'
 
@@ -124,4 +124,5 @@ class DatapuntViewSetWritable(BaseDetailSerializerMixin[_MT_co], ModelViewSet[_M
         # Checking if a detailed response is required
         if _is_detailed_request(self.detailed_keyword, request):
             self.serializer_class = self.serializer_detail_class
+
         return super().list(request, *args, **kwargs)

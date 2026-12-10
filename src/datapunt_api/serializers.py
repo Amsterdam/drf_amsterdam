@@ -139,7 +139,7 @@ class RelatedSummaryField(serializers.Field):
         url = reverse(mapping, request=self.context['request'])
 
         parent_pk = value.instance.pk
-        filter_name = next(value.core_filters.keys())
+        filter_name = list(value.core_filters.keys())[0]  # noqa RUF015
 
         return {
             'count': count,
