@@ -14,9 +14,14 @@ from rest_framework_xml.renderers import XMLRenderer
 
 from .pagination import HALPagination
 from .renderers import PaginatedCSVRenderer
-from .serializers import (DisplayField, HALSerializer,  # noqa: F401
-                          LinksField, RelatedSummaryField,
-                          SelfLinkSerializerMixin, get_links)
+from .serializers import (  # noqa: F401
+    DisplayField,
+    HALSerializer,
+    LinksField,
+    RelatedSummaryField,
+    SelfLinkSerializerMixin,
+    get_links,
+)
 
 _MT = TypeVar("_MT", bound=Model)
 _MT_co = TypeVar("_MT_co", bound=Model, covariant=True)
@@ -48,10 +53,7 @@ class _DisabledHTMLFilterBackend(DjangoFilterBackend):
 
 def _is_detailed_request(detailed_keyword: str, request: Request) -> bool:
     value = request.GET.get(detailed_keyword, False)
-    if value and value in [1, '1', True, 'True', 'yes']:
-        return True
-
-    return False
+    return bool(value and value in [1, '1', True, 'True', 'yes'])
 
 
 if TYPE_CHECKING:
@@ -61,10 +63,10 @@ if TYPE_CHECKING:
     class BaseDetailSerializerMixin(DetailSerializerMixin[_MT_co]):
         pass
 else:
-    class ReadOnlyModelViewSet(Generic[_MT_co], viewsets.ReadOnlyModelViewSet):
+    class ReadOnlyModelViewSet(viewsets.ReadOnlyModelViewSet, Generic[_MT_co]):
         pass
 
-    class BaseDetailSerializerMixin(Generic[_MT_co], DetailSerializerMixin):
+    class BaseDetailSerializerMixin(DetailSerializerMixin, Generic[_MT_co]):
         pass
 
 
@@ -77,7 +79,7 @@ class DatapuntViewSet(BaseDetailSerializerMixin[_MT_co], ReadOnlyModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = [_DisabledHTMLFilterBackend]
+    filter_backends = [_DisabledHTMLFilterBackend]  # noqa RUF012
     # TO restore filter box in your view!
     # filter_backends = [DjangoFilterBackend]
     detailed_keyword: str = 'detailed'
@@ -101,7 +103,7 @@ if TYPE_CHECKING:
     class ModelViewSet(viewsets.ModelViewSet[_MT_co]):
         pass
 else:
-    class ModelViewSet(Generic[_MT_co], viewsets.ModelViewSet):
+    class ModelViewSet(viewsets.ModelViewSet, Generic[_MT_co]):
         pass
 
 
@@ -114,7 +116,7 @@ class DatapuntViewSetWritable(BaseDetailSerializerMixin[_MT_co], ModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = [_DisabledHTMLFilterBackend]
+    filter_backends = [_DisabledHTMLFilterBackend]  # noqa RUF012
 
     detailed_keyword: str = 'detailed'
 
@@ -122,4 +124,5 @@ class DatapuntViewSetWritable(BaseDetailSerializerMixin[_MT_co], ModelViewSet[_M
         # Checking if a detailed response is required
         if _is_detailed_request(self.detailed_keyword, request):
             self.serializer_class = self.serializer_detail_class
+
         return super().list(request, *args, **kwargs)

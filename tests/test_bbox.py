@@ -4,8 +4,7 @@ from django.contrib.gis.geos import Point
 from django.test import TestCase
 from rest_framework.exceptions import ValidationError
 
-from datapunt_api.bbox import (BBOX, determine_bbox, dist_to_deg, parse_xyr,
-                               valid_bbox)
+from datapunt_api.bbox import BBOX, determine_bbox, dist_to_deg, parse_xyr, valid_bbox
 
 
 class ValidBboxTestCase(TestCase):

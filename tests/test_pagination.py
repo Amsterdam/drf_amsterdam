@@ -55,8 +55,8 @@ class HALPaginationTest(TestCase):
 
 class HALCursorPaginationTest(TestCase):
     def setUp(self):
-        setattr(PersonViewSet, 'pagination_class', HALCursorPagination)
-        setattr(HALCursorPagination, 'ordering', ['id'])
+        PersonViewSet.pagination_class = HALCursorPagination
+        HALCursorPagination.ordering = ['id']
 
         for x in range(10):
             person = Person()
@@ -91,7 +91,7 @@ class HALCursorPaginationTest(TestCase):
         self.assertEqual(len(payload['results']), 2)
 
     def test_pagination_without_count(self):
-        setattr(HALCursorPagination, 'count_table', False)
+        HALCursorPagination.count_table = False
 
         client = APIClient()
         response = client.get('/tests/person/?page_size=10', format='json')

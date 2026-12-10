@@ -2,10 +2,13 @@ from rest_framework import serializers
 from rest_framework.serializers import ModelSerializer
 
 from datapunt_api.rest import HALSerializer
-from datapunt_api.serializers import (DataSetSerializerMixin, DisplayField,
-                                      MultipleGeometryField,
-                                      RelatedSummaryField,
-                                      SelfLinkSerializerMixin)
+from datapunt_api.serializers import (
+    DataSetSerializerMixin,
+    DisplayField,
+    MultipleGeometryField,
+    RelatedSummaryField,
+    SelfLinkSerializerMixin,
+)
 from tests import models
 
 
@@ -37,7 +40,7 @@ class WeatherDetailStationSerializer(HALSerializer):
 
     class Meta:
         model = models.WeatherStation
-        fields = [
+        fields = [  # noqa RUF012
             '_links',
             'number',
             'detailed'
@@ -56,7 +59,7 @@ class TemperatureRecordSerializer(HALSerializer):
 class DisplayFieldSerializer(ModelSerializer):
     _display = DisplayField()
 
-    class Meta:  # noqa
+    class Meta:
         model = models.WeatherStation
         fields = '__all__'
 

@@ -1,7 +1,12 @@
 from rest_framework import routers
 
-from .views import (PersonViewSet, SimpleViewSet, TemperatureRecordViewSet,
-                    ThingViewSet, WeatherStationViewSet)
+from .views import (
+    PersonViewSet,
+    SimpleViewSet,
+    TemperatureRecordViewSet,
+    ThingViewSet,
+    WeatherStationViewSet,
+)
 
 
 class ClimateAPI(routers.APIRootView):

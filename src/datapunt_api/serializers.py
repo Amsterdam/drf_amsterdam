@@ -3,8 +3,8 @@ Serialization classes for Datapunt style Django REST Framework APIs.
 """
 import json
 from collections import OrderedDict
-from typing import (TYPE_CHECKING, Any, ClassVar, Generic, Mapping, TypedDict,
-                    TypeVar)
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypedDict, TypeVar
 
 from django.contrib.gis.geos import MultiPolygon, Point, Polygon
 from django.db.models import Model
@@ -25,9 +25,9 @@ def get_links(
         request: HttpRequest | None = None
 ) -> OrderedDict[str, dict[str, str]]:
     result = OrderedDict([
-        ('self', dict(
-            href=reverse(view_name, kwargs=kwargs, request=request)
-        ))
+        ('self', {
+            'href': reverse(view_name, kwargs=kwargs, request=request)
+        })
     ])
 
     return result
@@ -51,7 +51,7 @@ if TYPE_CHECKING:
     class BaseLinksField(serializers.RelatedField[_MT, str, dict[str, dict[str, str | None]]]):
         pass
 else:
-    class BaseLinksField(Generic[_MT], serializers.RelatedField):
+    class BaseLinksField(serializers.RelatedField, Generic[_MT]):
         pass
 
 
@@ -139,7 +139,7 @@ class RelatedSummaryField(serializers.Field):
         url = reverse(mapping, request=self.context['request'])
 
         parent_pk = value.instance.pk
-        filter_name = list(value.core_filters.keys())[0]
+        filter_name = list(value.core_filters.keys())[0]  # noqa RUF015
 
         return {
             'count': count,
@@ -158,7 +158,7 @@ if TYPE_CHECKING:
     class BaseDisplayField(serializers.Field[_MT, str, str, Any]):
         pass
 else:
-    class BaseDisplayField(Generic[_MT], serializers.Field):
+    class BaseDisplayField(serializers.Field, Generic[_MT]):
         pass
 
 
