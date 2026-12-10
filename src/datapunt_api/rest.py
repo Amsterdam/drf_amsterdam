@@ -79,7 +79,7 @@ class DatapuntViewSet(BaseDetailSerializerMixin[_MT_co], ReadOnlyModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = (_DisabledHTMLFilterBackend)
+    filter_backends = [_DisabledHTMLFilterBackend]  # noqa RUF012
     # TO restore filter box in your view!
     # filter_backends = [DjangoFilterBackend]
     detailed_keyword: str = 'detailed'
