@@ -14,9 +14,14 @@ from rest_framework_xml.renderers import XMLRenderer
 
 from .pagination import HALPagination
 from .renderers import PaginatedCSVRenderer
-from .serializers import (DisplayField, HALSerializer,  # noqa: F401
-                          LinksField, RelatedSummaryField,
-                          SelfLinkSerializerMixin, get_links)
+from .serializers import (  # noqa: F401
+    DisplayField,
+    HALSerializer,
+    LinksField,
+    RelatedSummaryField,
+    SelfLinkSerializerMixin,
+    get_links,
+)
 
 _MT = TypeVar("_MT", bound=Model)
 _MT_co = TypeVar("_MT_co", bound=Model, covariant=True)

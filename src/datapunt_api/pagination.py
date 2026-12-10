@@ -23,8 +23,7 @@ class HALPagination(pagination.PageNumberPagination):
         assert self.request is not None
 
         self_link = self.request.build_absolute_uri()
-        if self_link.endswith(".api"):
-            self_link = self_link[:-4]
+        self_link = self_link.removesuffix(".api")
 
         assert self.page is not None
 
@@ -70,7 +69,7 @@ class HALCursorPagination(pagination.CursorPagination):
         if self.count_table:
             self.count = queryset.count()
 
-        return super(HALCursorPagination, self).paginate_queryset(queryset, request, view=view)
+        return super().paginate_queryset(queryset, request, view=view)
 
     def get_paginated_response(self, data: Any) -> Response:
         next_link = self.get_next_link()

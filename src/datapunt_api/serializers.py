@@ -3,8 +3,8 @@ Serialization classes for Datapunt style Django REST Framework APIs.
 """
 import json
 from collections import OrderedDict
-from typing import (TYPE_CHECKING, Any, ClassVar, Generic, Mapping, TypedDict,
-                    TypeVar)
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypedDict, TypeVar
 
 from django.contrib.gis.geos import MultiPolygon, Point, Polygon
 from django.db.models import Model

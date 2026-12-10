@@ -3,18 +3,18 @@ from django.contrib.gis.db import models
 from django.contrib.gis.db.models import PointField
 
 
-class WeatherStation(models.Model):  # noqa
+class WeatherStation(models.Model):
     number = models.IntegerField(unique=True)
 
     centroid = models.PointField(name='centroid', srid=4326)
     centroid_rd = models.PointField(name='centroid_rd', srid=28992)
 
-    def __str__(self):  # noqa
+    def __str__(self):
         return 'DISPLAY FIELD CONTENT'
 
 
-class TemperatureRecord(models.Model):  # noqa
-    class Meta:  # noqa
+class TemperatureRecord(models.Model):
+    class Meta:
         unique_together = ('station', 'date')
 
     station = models.ForeignKey(WeatherStation, on_delete=models.CASCADE)

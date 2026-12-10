@@ -6,11 +6,21 @@ from django.test import TestCase
 from rest_framework.test import APIClient
 
 from datapunt_api.serializers import get_links
-from tests.models import (Location, Person, SimpleModel, TemperatureRecord,
-                          Thing, WeatherStation)
-from tests.serializers import (DatasetSerializer, DisplayFieldSerializer,
-                               LocationSerializer, TemperatureRecordSerializer,
-                               WeatherStationSerializer)
+from tests.models import (
+    Location,
+    Person,
+    SimpleModel,
+    TemperatureRecord,
+    Thing,
+    WeatherStation,
+)
+from tests.serializers import (
+    DatasetSerializer,
+    DisplayFieldSerializer,
+    LocationSerializer,
+    TemperatureRecordSerializer,
+    WeatherStationSerializer,
+)
 
 # # fake requests
 # See: https://stackoverflow.com/questions/34438290/
@@ -33,12 +43,12 @@ BBOX = [52.03560, 4.58565,
 RD = [121357.68, 487342.57]
 
 
-def get_wgs_puntje():  # noqa
+def get_wgs_puntje():
     lat = BBOX[0]
     lon = BBOX[1]
     return Point(float(lat), float(lon))
 
-def get_rd_puntje(): # noqa
+def get_rd_puntje():
     x = RD[0]
     y = RD[1]
     return Point(x, y, srid=28992)
@@ -68,13 +78,13 @@ class SerializerTest(TestCase):
             content_type='text/html; charset=utf-8'):
         """Help method to check common status/json."""
         self.assertEqual(
-            200, response.status_code, "Wrong response code for {}".format(url)
+            200, response.status_code, f"Wrong response code for {url}"
         )
 
         self.assertEqual(
             f"{content_type}",
             response["Content-Type"],
-            "Wrong Content-Type for {}".format(url),
+            f"Wrong Content-Type for {url}",
         )
 
     def test_rd_filter(self):
@@ -99,7 +109,7 @@ class SerializerTest(TestCase):
         response = c.get(url, params=invalid_params)
 
         self.assertEqual(
-            200, response.status_code, "Wrong response code for {}".format(url)
+            200, response.status_code, f"Wrong response code for {url}"
         )
 
     def test_cannot_serialize_without_request_context(self):
