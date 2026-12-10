@@ -16,11 +16,8 @@ jobs:
       - name: Run tests
         run: make pytest
 
-      - name: Run isort
-        run: make isort
-
-      - name: Run flake8
-        run: make flake8
+      - name: Run ruff
+        run: make ruff
 
       - name: Run mypy
         run: make mypy

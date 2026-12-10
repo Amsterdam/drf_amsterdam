@@ -4,11 +4,8 @@ DC = docker compose run --rm tests
 pytest:
 	$(DC) uv run pytest --cov --cov-fail-under=100
 
-isort:
-	$(DC) uv run isort . --check --diff
-
-flake8:
-	$(DC) uv run flake8 --config=.flake8
+ruff:
+	$(DC) uv run ruff check
 
 mypy:
 	$(DC) uv run bash -c "mypy . --strict | mypy-baseline filter"
