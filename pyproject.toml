@@ -17,6 +17,7 @@ dependencies = [
     "djangorestframework-xml",
     "drf-extensions",
     "pytz",
+    "ruff>=0.17.6",
     "six",
     "unicodecsv",
 ]
