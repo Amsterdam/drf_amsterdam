@@ -700,7 +700,6 @@ dependencies = [
     { name = "djangorestframework-xml" },
     { name = "drf-extensions" },
     { name = "pytz" },
-    { name = "ruff" },
     { name = "six" },
     { name = "unicodecsv" },
 ]
@@ -714,6 +713,7 @@ dev = [
     { name = "mypy-baseline" },
     { name = "pytest-cov" },
     { name = "pytest-django" },
+    { name = "ruff" },
     { name = "spatialite" },
     { name = "twine" },
     { name = "wheel" },
@@ -730,7 +730,6 @@ requires-dist = [
     { name = "djangorestframework-xml" },
     { name = "drf-extensions" },
     { name = "pytz" },
-    { name = "ruff", specifier = ">=0.17.6" },
     { name = "six" },
     { name = "unicodecsv" },
 ]
@@ -744,6 +743,7 @@ dev = [
     { name = "mypy-baseline" },
     { name = "pytest-cov" },
     { name = "pytest-django" },
+    { name = "ruff", specifier = ">=0.17.6" },
     { name = "spatialite" },
     { name = "twine" },
     { name = "wheel" },

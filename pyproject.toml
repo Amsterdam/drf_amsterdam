@@ -17,7 +17,6 @@ dependencies = [
     "djangorestframework-xml",
     "drf-extensions",
     "pytz",
-    "ruff>=0.17.6",
     "six",
     "unicodecsv",
 ]
@@ -38,6 +37,7 @@ dev = [
     "mypy-baseline",
     "pytest-cov",
     "pytest-django",
+    "ruff>=0.17.6",
     "spatialite",
     "twine",
     "wheel",
