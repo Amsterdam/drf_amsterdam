@@ -88,9 +88,7 @@ class SerializerTest(TestCase):
         )
 
     def test_rd_filter(self):
-        location = "%s,%s,%s" % (
-            RD[0], RD[1], 6
-        )
+        location = f"{RD[0]},{RD[1]},6"
         params = {
             location: location
         }
@@ -100,9 +98,7 @@ class SerializerTest(TestCase):
         self.valid_response(url, response, content_type='application/json')
         self.assertEqual(len(response.json()['results']), 1)
 
-        location = "%s,%s,%s" % (
-            RD[1]+100, RD[0], 6
-        )
+        location = f"{RD[1]+100},{RD[0]},6"
 
         invalid_params = {location: location}
 
@@ -118,7 +114,7 @@ class SerializerTest(TestCase):
 
         # We need request in context to build hyperlinks for relations.
         with self.assertRaises(AssertionError):
-            TemperatureRecordSerializer(qs, many=True).data
+            TemperatureRecordSerializer(qs, many=True).data  # noqa B018
 
     def test_json_html(self):
         c = APIClient()

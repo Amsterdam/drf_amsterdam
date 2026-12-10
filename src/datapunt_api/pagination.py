@@ -42,9 +42,9 @@ class HALPagination(pagination.PageNumberPagination):
 
         return response.Response(OrderedDict([
             ('_links', OrderedDict([
-                ('self', dict(href=self_link)),
-                ('next', dict(href=next_link)),
-                ('previous', dict(href=prev_link)),
+                ('self', {'href': self_link}),
+                ('next', {'href': next_link}),
+                ('previous', {'href': prev_link}),
             ])),
             ('count', self.page.paginator.count),
             ('results', data)
@@ -77,8 +77,8 @@ class HALCursorPagination(pagination.CursorPagination):
 
         _response = OrderedDict([
             ('_links', OrderedDict([
-                ('next', dict(href=next_link)),
-                ('previous', dict(href=previous_link)),
+                ('next', {'href': next_link}),
+                ('previous', {'href': previous_link}),
             ])),
             ('count', self.count),
             ('results', data)

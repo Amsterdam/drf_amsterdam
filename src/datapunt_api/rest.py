@@ -53,10 +53,7 @@ class _DisabledHTMLFilterBackend(DjangoFilterBackend):
 
 def _is_detailed_request(detailed_keyword: str, request: Request) -> bool:
     value = request.GET.get(detailed_keyword, False)
-    if value and value in [1, '1', True, 'True', 'yes']:
-        return True
-
-    return False
+    return bool(value and value in [1, '1', True, 'True', 'yes'])
 
 
 if TYPE_CHECKING:
@@ -66,10 +63,10 @@ if TYPE_CHECKING:
     class BaseDetailSerializerMixin(DetailSerializerMixin[_MT_co]):
         pass
 else:
-    class ReadOnlyModelViewSet(Generic[_MT_co], viewsets.ReadOnlyModelViewSet):
+    class ReadOnlyModelViewSet(viewsets.ReadOnlyModelViewSet, Generic[_MT_co]):
         pass
 
-    class BaseDetailSerializerMixin(Generic[_MT_co], DetailSerializerMixin):
+    class BaseDetailSerializerMixin(DetailSerializerMixin, Generic[_MT_co]):
         pass
 
 
@@ -82,7 +79,7 @@ class DatapuntViewSet(BaseDetailSerializerMixin[_MT_co], ReadOnlyModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = [_DisabledHTMLFilterBackend]
+    filter_backends = (_DisabledHTMLFilterBackend)
     # TO restore filter box in your view!
     # filter_backends = [DjangoFilterBackend]
     detailed_keyword: str = 'detailed'
@@ -106,7 +103,7 @@ if TYPE_CHECKING:
     class ModelViewSet(viewsets.ModelViewSet[_MT_co]):
         pass
 else:
-    class ModelViewSet(Generic[_MT_co], viewsets.ModelViewSet):
+    class ModelViewSet(viewsets.ModelViewSet, Generic[_MT_co]):
         pass
 
 
@@ -119,7 +116,7 @@ class DatapuntViewSetWritable(BaseDetailSerializerMixin[_MT_co], ModelViewSet[_M
 
     renderer_classes: list[type[BaseRenderer]] = DEFAULT_RENDERERS
     pagination_class: type[BasePagination] = HALPagination
-    filter_backends = [_DisabledHTMLFilterBackend]
+    filter_backends = (_DisabledHTMLFilterBackend)
 
     detailed_keyword: str = 'detailed'
 

@@ -40,7 +40,7 @@ class WeatherDetailStationSerializer(HALSerializer):
 
     class Meta:
         model = models.WeatherStation
-        fields = [
+        fields = [  # noqa RUF012
             '_links',
             'number',
             'detailed'
